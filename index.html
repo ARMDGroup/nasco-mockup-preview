@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasco Group — Unir l'innovation, inspirer le futur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #EA641A;
+    --orange-deep: #C7541A;
+    --orange-light: #FBE8DA;
+    --charcoal: #2a2a2a;
+    --gray: #666767;
+    --gray-light: #9a9a9a;
+    --line: #e5e5e5;
+    --paper: #ffffff;
+    --offwhite: #fafaf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', -apple-system, sans-serif;
+    color: var(--charcoal);
+    background: var(--paper);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display, h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0; }
+  .accent-display { font-family: 'Josefin Sans', sans-serif; font-weight: 700; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-weight: 600;
+    color: var(--orange);
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .eyebrow::before { content: ""; width: 32px; height: 2px; background: var(--orange); display: inline-block; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; max-width: 1320px; margin: 0 auto; }
+  .logo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    display: inline-flex; align-items: center;
+  }
+  .logo .mark {
+    background: var(--orange);
+    color: white;
+    padding: 4px 9px;
+    margin-right: 10px;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 34px; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-meta { display: flex; align-items: center; gap: 24px; }
+  .lang { font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--gray); font-weight: 600; letter-spacing: 0.15em; }
+  .lang span.active { color: var(--orange); }
+  .btn {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    padding: 13px 26px;
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 2px solid var(--orange);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border-color: var(--charcoal);
+  }
+  .btn-outline:hover { background: var(--charcoal); color: white; }
+  .btn-outline-light { color: white; border-color: rgba(255,255,255,0.4); background: transparent; }
+  .btn-outline-light:hover { background: white; color: var(--charcoal); border-color: white; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 130px 0 90px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 220px; height: 6px;
+    background: var(--orange);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 6px; height: 280px;
+    background: var(--orange);
+  }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(44px, 5.6vw, 76px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin: 32px 0 36px;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 span.accent { color: var(--orange); }
+  .hero p.lead {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--gray);
+    max-width: 540px;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-aside {
+    background: var(--charcoal);
+    color: white;
+    padding: 48px 40px;
+    position: relative;
+  }
+  .hero-aside::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 0;
+    width: 60px; height: 4px;
+    background: var(--orange);
+  }
+  .hero-aside .label { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.28em; color: var(--orange); margin-bottom: 28px; font-weight: 600; }
+  .hero-aside .quote { font-family: 'Roboto', sans-serif; font-size: 19px; line-height: 1.55; font-style: italic; font-weight: 400; color: white; }
+  .hero-aside .author { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: rgba(255,255,255,0.7); }
+  .hero-aside .author strong { font-family: 'Josefin Sans', sans-serif; font-weight: 700; display: block; color: white; font-size: 16px; letter-spacing: 0.05em; margin-bottom: 4px; text-transform: uppercase; }
+
+  /* STATS */
+  .stats {
+    background: var(--offwhite);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 80px 0;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { padding: 0 32px; border-right: 1px solid var(--line); position: relative; }
+  .stat:last-child { border-right: none; }
+  .stat::before { content: ""; position: absolute; top: -8px; left: 32px; width: 32px; height: 3px; background: var(--orange); }
+  .stat .num { font-family: 'Josefin Sans', sans-serif; font-size: 56px; font-weight: 700; color: var(--charcoal); line-height: 1; letter-spacing: 0.02em; }
+  .stat .num sup { font-size: 22px; vertical-align: top; color: var(--orange); margin-left: 2px; }
+  .stat .label { font-family: 'Roboto', sans-serif; font-size: 13px; color: var(--gray); margin-top: 18px; line-height: 1.5; max-width: 220px; }
+
+  /* SECTIONS */
+  section { padding: 130px 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-bottom: 80px; align-items: end; }
+  .section-head h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(34px, 3.6vw, 50px);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-top: 24px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .section-head h2 span.accent { color: var(--orange); }
+  .section-head p { font-family: 'Roboto', sans-serif; font-size: 17px; line-height: 1.7; color: var(--gray); font-weight: 400; max-width: 580px; }
+
+  /* GROUPE - TIMELINE */
+  .groupe { background: var(--paper); }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 80px;
+    border-top: 2px solid var(--line);
+    padding-top: 32px;
+    position: relative;
+  }
+  .tl-item { padding: 0 32px 0 0; position: relative; }
+  .tl-item::before { content: ""; position: absolute; top: -38px; left: 0; width: 14px; height: 14px; background: var(--orange); border-radius: 50%; border: 3px solid white; }
+  .tl-year { font-family: 'Josefin Sans', sans-serif; font-size: 38px; color: var(--orange); font-weight: 700; letter-spacing: 0.04em; }
+  .tl-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; margin: 12px 0 8px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .tl-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ACTIVITES (DARK) */
+  .activites { background: var(--charcoal); color: white; }
+  .activites .eyebrow { color: var(--orange); }
+  .activites h2 { color: white; }
+  .activites .section-head p { color: rgba(255,255,255,0.65); }
+  .filiales { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+  .filiale {
+    background: var(--charcoal);
+    padding: 56px 48px;
+    transition: background 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .filiale:hover { background: rgba(234,100,26,0.08); }
+  .filiale .num { font-family: 'Josefin Sans', sans-serif; font-size: 14px; color: var(--orange); letter-spacing: 0.25em; font-weight: 700; }
+  .filiale h3 { font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 32px; margin: 14px 0 8px; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: white; }
+  .filiale .sector { font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: rgba(255,255,255,0.5); margin-bottom: 28px; font-weight: 500; }
+  .filiale p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 28px; max-width: 460px; }
+  .filiale .specs { display: flex; gap: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); flex-wrap: wrap; }
+  .filiale .spec .v { font-family: 'Josefin Sans', sans-serif; font-size: 22px; color: var(--orange); font-weight: 700; }
+  .filiale .spec .l { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); margin-top: 4px; font-weight: 500; }
+  .filiale .arrow { position: absolute; top: 56px; right: 48px; font-family: 'Josefin Sans', sans-serif; font-size: 28px; color: rgba(255,255,255,0.25); transition: color 0.3s, transform 0.3s; font-weight: 700; }
+  .filiale:hover .arrow { color: var(--orange); transform: translateX(8px); }
+
+  /* LEADERSHIP */
+  .leader { background: var(--offwhite); }
+  .leader-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .leader-photo {
+    aspect-ratio: 4/5;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  .leader-photo::before {
+    content: "";
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 60px; height: 4px;
+    background: var(--orange);
+    z-index: 3;
+  }
+  .leader-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(42,42,42,0.6) 100%), radial-gradient(circle at 60% 35%, rgba(234,100,26,0.18) 0%, transparent 60%);
+  }
+  .leader-photo .placeholder {
+    position: absolute;
+    bottom: 28px; left: 28px; right: 28px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 16px;
+    z-index: 2;
+    font-weight: 500;
+  }
+  .leader-content h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; margin: 24px 0 24px; text-transform: uppercase; font-weight: 700; }
+  .leader-content h2 span.accent { color: var(--orange); }
+  .leader-name { font-family: 'Josefin Sans', sans-serif; font-size: 22px; color: var(--charcoal); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 4px; text-transform: uppercase; }
+  .leader-role { font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--orange); margin-bottom: 32px; font-weight: 600; }
+  .leader-content p { font-size: 16px; line-height: 1.75; color: var(--gray); margin-bottom: 20px; }
+  .leader-quote {
+    border-left: 3px solid var(--orange);
+    padding: 6px 0 6px 24px;
+    margin: 28px 0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 19px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--charcoal);
+    font-weight: 400;
+  }
+  .leader-credentials { display: flex; gap: 32px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--line); margin-top: 36px; }
+  .cred-item .l { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; font-weight: 600; }
+  .cred-item .v { font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; color: var(--charcoal); letter-spacing: 0.04em; }
+
+  /* IMPACT */
+  .impact { background: var(--paper); }
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .impact-card {
+    background: var(--offwhite);
+    border: 1px solid var(--line);
+    padding: 48px 40px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .impact-card::before { content: ""; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--orange); transition: width 0.4s; }
+  .impact-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(42,42,42,0.08); }
+  .impact-card:hover::before { width: 100%; }
+  .impact-card .icon {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700;
+    width: 56px; height: 56px;
+    background: var(--orange);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+  .impact-card h3 { font-family: 'Montserrat', sans-serif; font-size: 22px; margin-bottom: 16px; line-height: 1.25; text-transform: uppercase; font-weight: 700; letter-spacing: 0.01em; }
+  .impact-card p { font-size: 14px; line-height: 1.7; color: var(--gray); }
+
+  /* PRESSE */
+  .presse { background: var(--offwhite); border-top: 1px solid var(--line); }
+  .presse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .article {
+    background: white;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .article:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(42,42,42,0.08); }
+  .article-img {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+    position: relative;
+  }
+  .article-img.alt { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%); }
+  .article-img.alt2 { background: linear-gradient(135deg, var(--charcoal) 0%, var(--orange) 100%); }
+  .article-img .source {
+    position: absolute; top: 20px; left: 20px;
+    background: white; color: var(--charcoal);
+    padding: 7px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700;
+  }
+  .article-body { padding: 28px 28px 32px; }
+  .article-date { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; font-weight: 600; }
+  .article-body h3 { font-family: 'Montserrat', sans-serif; font-size: 19px; line-height: 1.3; margin-bottom: 14px; text-transform: none; font-weight: 600; }
+  .article-body p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .read-more { font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--orange); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; margin-top: 20px; display: inline-block; }
+  .read-more::after { content: " →"; }
+
+  /* CONTACT CTA */
+  .contact-cta {
+    background: var(--charcoal);
+    color: white;
+    text-align: center;
+    padding: 130px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-cta::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 4px;
+    background: var(--orange);
+  }
+  .contact-cta h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; max-width: 880px; margin: 28px auto 32px; font-weight: 700; text-transform: uppercase; }
+  .contact-cta h2 span.accent { color: var(--orange); }
+  .contact-cta p { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 48px; }
+  .contact-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a1a;
+    color: rgba(255,255,255,0.6);
+    padding: 80px 0 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 64px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand .logo { color: white; margin-bottom: 24px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 320px; }
+  .footer-col h4 { font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: white; margin-bottom: 24px; font-weight: 700; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { color: rgba(255,255,255,0.55); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; font-size: 12px; gap: 32px; flex-wrap: wrap; }
+  .footer-bottom .partners { font-family: 'Montserrat', sans-serif; display: flex; gap: 28px; align-items: center; opacity: 0.5; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero::before { width: 120px; }
+    .hero::after { display: none; }
+    .hero-grid, .leader-grid, .section-head, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats-grid, .filiales, .impact-grid, .presse-grid { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); padding: 32px 0; }
+    .stat::before { left: 0; }
+    .stat:last-child { border-bottom: none; }
+    .timeline { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+    section { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <div class="logo"><span class="mark">N</span>NASCO GROUP</div>
+    <ul class="nav-links">
+      <li><a href="#groupe">Le Groupe</a></li>
+      <li><a href="#activites">Nos Activités</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#impact">Engagements</a></li>
+      <li><a href="#presse">Presse</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-meta">
+      <div class="lang"><span class="active">FR</span> · EN</div>
+      <a href="#contact" class="btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Groupe industriel · Cameroun · 2020</span>
+        <h1>Unir l'innovation,<br><span class="accent">inspirer</span> le futur.</h1>
+        <p class="lead">Groupe industriel et d'investissement camerounais à capitaux locaux, engagé dans la souveraineté économique de l'Afrique centrale à travers quatre métiers structurants.</p>
+        <div class="hero-ctas">
+          <a href="#activites" class="btn">Découvrir nos activités</a>
+          <a href="#presse" class="btn btn-outline">Salle de presse</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <div class="label">Vision du fondateur</div>
+        <div class="quote">« L'Afrique subsaharienne ne peut continuer d'importer chaque année 6 milliards de dollars d'huile raffinée. Notre rôle est d'industrialiser ce qui doit l'être, sur capitaux locaux. »</div>
+        <div class="author"><strong>Nassourou Alhadji Issa</strong>Président-Directeur Général · Nasco Group</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding: 80px 0;">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">100<sup>M$</sup></div>
+        <div class="label">d'investissements industriels mobilisés sur capitaux locaux</div>
+      </div>
+      <div class="stat">
+        <div class="num">04</div>
+        <div class="label">filiales actives sur l'agro-industrie, l'énergie, l'immobilier et le négoce</div>
+      </div>
+      <div class="stat">
+        <div class="num">1 400<sup>+</sup></div>
+        <div class="label">emplois directs et indirects créés à horizon 2031</div>
+      </div>
+      <div class="stat">
+        <div class="num">25<sup>Md</sup></div>
+        <div class="label">FCFA investis dans le complexe agro-industriel SORAC à Dibamba</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LE GROUPE -->
+<section class="groupe" id="groupe">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Le Groupe</span>
+        <h2>Cinq ans pour <span class="accent">structurer</span> un projet industriel d'envergure.</h2>
+      </div>
+      <p>Fondé en 2020 par Nassourou Alhadji Issa, Nasco Group s'est imposé en moins d'une décennie comme un acteur structurant de l'économie camerounaise et de la zone CEMAC. Quatre métiers, une conviction : transformer la richesse africaine sur le continent, par l'investissement privé et la technologie de pointe.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <div class="tl-title">Fondation</div>
+        <div class="tl-desc">Création de Nasco Group à Douala. Premiers développements dans le négoce et l'immobilier.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024</div>
+        <div class="tl-title">SORAC S.A.</div>
+        <div class="tl-desc">Convention d'accompagnement avec l'API Cameroun. Mise en chantier du complexe agro-industriel de Dibamba (technologie Desmet Ballestra).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <div class="tl-title">Démarrage SORAC</div>
+        <div class="tl-desc">Lancement de la production : 120 000 t d'huile raffinée et 70 000 t de savon par an. Convention financement Nasco Sugar Refinery.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2028</div>
+        <div class="tl-title">Nasco Sugar Refinery</div>
+        <div class="tl-desc">Mise en service de la raffinerie de sucre de Kribi. Capacité 1 000 t/jour, première du genre en Afrique francophone subsaharienne.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITES -->
+<section class="activites" id="activites">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Nos Activités</span>
+        <h2>Quatre métiers, <span style="color:var(--orange)">une chaîne de valeur</span>.</h2>
+      </div>
+      <p>De la production agro-industrielle au négoce de matières premières, Nasco Group bâtit un écosystème industriel intégré, ancré au Cameroun et tourné vers les marchés panafricains.</p>
+    </div>
+    <div class="filiales">
+      <div class="filiale">
+        <div class="arrow">→</div>
+        <span class="num">— 01</span>
+        <h3>SORAC S.A.</h3>
+        <div class="sector">Agro-industrie · Dibamba</div>
+        <p>Complexe agro-industriel de raffinage d'huile et de production de savon, équipé par Desmet Ballestra. Sous convention SND30 avec l'API Cameroun.</p>
+        <div class="specs">
+          <div class="spec"><div class="v">25 Md FCFA</div><div class="l">Investissement</div></div>
+          <div class="spec"><div class="v">120 kt/an</div><div class="l">Huile raffinée</div></div>
+          <div class="spec"><div class="v">70 kt/an</div><div class="l">Savon</div></div>
+        </div>
+      </div>
+      <div class="filiale">
+        <div class="arrow">→</div>
+        <span class="num">— 02</span>
+        <h3>Nasco Sugar Refinery</h3>
+        <div class="sector">Sucre · Kribi · 2028</div>
+        <p>Future raffinerie de sucre du port en eau profonde de Kribi. Structurée par Société Générale Central Africa Securities, en discussion avec Afreximbank.</p>
+        <div class="specs">
+          <div class="spec"><div class="v">100 M$</div><div class="l">Investissement</div></div>
+          <div class="spec"><div class="v">1 000 t/j</div><div class="l">Capacité</div></div>
+          <div class="spec"><div class="v">+1 000</div><div class="l">Emplois</div></div>
+        </div>
+      </div>
+      <div class="filiale">
+        <div class="arrow">→</div>
+        <span class="num">— 03</span>
+        <h3>Nasco Immobilier</h3>
+        <div class="sector">Foncier industriel · SCI A&amp;I</div>
+        <p>Gestion stratégique d'un portefeuille d'immeubles et de terrains industriels au Cameroun. Optimisation et valorisation d'actifs sur le long terme.</p>
+        <div class="specs">
+          <div class="spec"><div class="v">Douala · Kribi</div><div class="l">Implantations</div></div>
+          <div class="spec"><div class="v">Long terme</div><div class="l">Horizon</div></div>
+        </div>
+      </div>
+      <div class="filiale">
+        <div class="arrow">→</div>
+        <span class="num">— 04</span>
+        <h3>Sankofa SARL</h3>
+        <div class="sector">Énergie · Négoce · Trading</div>
+        <p>Négoce de matières premières énergétiques, courtage en pétrole et gaz. Partenariats stratégiques avec SONARA, SOCAR et G PETROL pour un approvisionnement fiable.</p>
+        <div class="specs">
+          <div class="spec"><div class="v">3</div><div class="l">Partenaires majeurs</div></div>
+          <div class="spec"><div class="v">CEMAC</div><div class="l">Zone d'opération</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leader" id="leadership">
+  <div class="container">
+    <div class="leader-grid">
+      <div class="leader-photo">
+        <div class="placeholder">Portrait · Nassourou Alhadji Issa · Nasco Tower, Douala</div>
+      </div>
+      <div class="leader-content">
+        <span class="eyebrow">Leadership</span>
+        <h2>Un parcours <span class="accent">au carrefour</span> de l'industrie et de la finance.</h2>
+        <div class="leader-name">Nassourou Alhadji Issa</div>
+        <div class="leader-role">Fondateur · Président-Directeur Général</div>
+        <p>Entrepreneur camerounais de moins de quarante ans, Nassourou Alhadji Issa a bâti Nasco Group sur une conviction simple : l'Afrique doit transformer ses ressources sur son sol, par l'investissement privé et la maîtrise des chaînes de valeur.</p>
+        <div class="leader-quote">« Nous ne construisons pas des usines, nous construisons une souveraineté industrielle pour les générations qui viennent. »</div>
+        <p>Plus de quinze ans d'expérience dans les affaires internationales et les chaînes de valeur agro-industrielles, doublés d'une formation d'excellence en management et en commerce international.</p>
+        <div class="leader-credentials">
+          <div class="cred-item">
+            <div class="l">Formation</div>
+            <div class="v">ESB Reutlingen · AACSB</div>
+          </div>
+          <div class="cred-item">
+            <div class="l">Formation</div>
+            <div class="v">Al-Azhar University</div>
+          </div>
+          <div class="cred-item">
+            <div class="l">Expérience</div>
+            <div class="v">15+ ans · International</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Engagements &amp; Impact</span>
+        <h2>Une contribution <span class="accent">tangible</span> au développement camerounais.</h2>
+      </div>
+      <p>Nos investissements s'inscrivent dans le cadre de la Stratégie Nationale de Développement 2030 (SND30) et de la souveraineté alimentaire du Cameroun.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="icon">01</div>
+        <h3>Souveraineté industrielle</h3>
+        <p>Réduire la dépendance du Cameroun aux importations d'huile raffinée et de sucre, en transformant localement la matière première et en captant la valeur sur le territoire.</p>
+      </div>
+      <div class="impact-card">
+        <div class="icon">02</div>
+        <h3>Emplois &amp; talents</h3>
+        <p>Plus de 1 400 emplois directs et indirects à horizon 2031, avec un effort de formation porté sur les métiers techniques de l'agro-industrie et de l'ingénierie de procédés.</p>
+      </div>
+      <div class="impact-card">
+        <div class="icon">03</div>
+        <h3>Transition énergétique</h3>
+        <p>Raffinerie de Kribi alimentée en gaz naturel par la SNH (10 MW), réduisant l'empreinte carbone du raffinage sucrier et tirant parti du Port en eau profonde pour le commerce régional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section class="presse" id="presse">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Salle de presse</span>
+        <h2>Dans <span class="accent">les médias</span>.</h2>
+      </div>
+      <p>Suivez l'actualité du groupe et accédez à notre dossier de presse, à nos communiqués officiels et à nos contacts presse dédiés.</p>
+    </div>
+    <div class="presse-grid">
+      <article class="article">
+        <div class="article-img">
+          <div class="source">African Business</div>
+        </div>
+        <div class="article-body">
+          <div class="article-date">15 avril 2026</div>
+          <h3>Nasco Group Expands its Industrial Footprint in Cameroon</h3>
+          <p>Cameroon's agribusiness champion Nasco Group has begun production at its edible oil refinery and launched construction of a sugar refinery in Kribi, in a project worth more than $100m.</p>
+          <a href="#" class="read-more">Lire l'article</a>
+        </div>
+      </article>
+      <article class="article">
+        <div class="article-img alt">
+          <div class="source">Africa Business+</div>
+        </div>
+        <div class="article-body">
+          <div class="article-date">1<sup>er</sup> avril 2026</div>
+          <h3>Nasco Group missionne SocGen pour son complexe sucrier</h3>
+          <p>Le groupe camerounais est en discussions avancées avec des institutions financières panafricaines et locales pour implanter une raffinerie à Kribi. Un projet à 100 millions de dollars.</p>
+          <a href="#" class="read-more">Lire l'article</a>
+        </div>
+      </article>
+      <article class="article">
+        <div class="article-img alt2">
+          <div class="source">Forbes Afrique</div>
+        </div>
+        <div class="article-body">
+          <div class="article-date">À venir · Mai 2026</div>
+          <h3>Nassourou Issa : portrait d'un capitaine d'industrie</h3>
+          <p>Forbes Afrique consacre son numéro de mai au fondateur de Nasco Group, parmi les figures émergentes de l'industrie panafricaine.</p>
+          <a href="#" class="read-more">Lire l'article</a>
+        </div>
+      </article>
+    </div>
+    <div style="margin-top: 56px; text-align: center;">
+      <a href="#" class="btn btn-outline">Accéder à la salle de presse complète</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="contact-cta" id="contact">
+  <div class="container">
+    <span class="eyebrow" style="color: var(--orange);">Contact</span>
+    <h2>Rejoignez celles et ceux qui <span class="accent">bâtissent</span> avec nous.</h2>
+    <p>Presse, partenaires industriels, institutions de financement, talents : nos équipes sont à votre disposition pour répondre à vos demandes.</p>
+    <div class="contact-ctas">
+      <a href="#" class="btn">Contact presse</a>
+      <a href="#" class="btn btn-outline-light">Partenaires &amp; investisseurs</a>
+      <a href="#" class="btn btn-outline-light">Carrières</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="mark">N</span>NASCO GROUP</div>
+        <p>Groupe industriel et d'investissement camerounais. Siège social : Douala, Cameroun. Présent sur l'agro-industrie, l'énergie, l'immobilier et le négoce.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Le Groupe</h4>
+        <ul>
+          <li><a href="#">Histoire &amp; vision</a></li>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Gouvernance</a></li>
+          <li><a href="#">Engagements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Activités</h4>
+        <ul>
+          <li><a href="#">SORAC S.A.</a></li>
+          <li><a href="#">Nasco Sugar Refinery</a></li>
+          <li><a href="#">Nasco Immobilier</a></li>
+          <li><a href="#">Sankofa SARL</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Salle de presse</a></li>
+          <li><a href="#">Partenariats</a></li>
+          <li><a href="#">Carrières</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Nasco Group · Tous droits réservés · Mentions légales · Politique de confidentialité</div>
+      <div class="partners">SONARA · SOCAR · API CAMEROUN · DESMET BALLESTRA</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
